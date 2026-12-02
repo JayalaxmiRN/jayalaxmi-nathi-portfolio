@@ -1,10 +1,23 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ContentKey, ContentMap } from "./types";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+/**
+ * Public connection details. Both are designed to be shipped to every visitor's
+ * browser: the publishable key only lets the site ASK the database, and the
+ * row-level security rules in supabase/schema.sql decide the answer.
+ * Never put the secret / service_role key here.
+ * Env vars (e.g. set in Vercel) take priority, but only if they look valid,
+ * so a half-saved variable can't break the site.
+ */
+const DEFAULT_URL = "https://ynwcyjkqobmsyhtyfhyh.supabase.co";
+const DEFAULT_PUBLISHABLE_KEY = "sb_publishable_OBA2P-JTmmwTMOu1uwwE5A_aGKNerjW";
 
-/** False until the two env vars are set; the site then runs on the resume seed content. */
+const envUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const envKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+const url = envUrl && /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(envUrl) ? envUrl : DEFAULT_URL;
+const key = envKey && /^(sb_publishable_|eyJ)/.test(envKey) ? envKey : DEFAULT_PUBLISHABLE_KEY;
+
+/** True whenever a database is configured; without one the site runs on the resume seed content. */
 export const supabaseConfigured = Boolean(url && key);
 
 let client: SupabaseClient | null = null;

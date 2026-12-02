@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font pairings — Jayalaxmi Nathi portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Caveat:wght@500;700&family=Syne:wght@700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Mono&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#B8895B; --kraft-l:#D5B48C; --kraft-d:#68452E; --cream:#F2E8D8;
+    --beige:#E4D2B8; --ink:#111111; --off:#F7F5F0;
+    --red:#C8443A; --green:#6F8A5B; --yellow:#E8C547;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--off);font-family:system-ui,sans-serif;padding:48px 24px 96px}
+  .intro{max-width:1100px;margin:0 auto 40px}
+  .intro h1{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--kraft-l);font-weight:500}
+  .intro p{margin-top:10px;color:#bdb6aa;max-width:640px;line-height:1.55;font-size:15px}
+  .option{max-width:1100px;margin:0 auto 56px;border:1px solid #2a2a2a;border-radius:4px;overflow:hidden}
+  .tag{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px;background:#1a1a1a;border-bottom:1px solid #2a2a2a;font-size:13px;color:#cfc8bb;gap:16px;flex-wrap:wrap}
+  .tag b{color:var(--off);font-size:15px;letter-spacing:.02em}
+  .tag span{font-family:ui-monospace,monospace;font-size:12px;color:#8d877c}
+  .stage{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+  @media (max-width:820px){.stage{grid-template-columns:1fr}}
+
+  /* left: kraft box front */
+  .box{position:relative;padding:40px 36px;background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 7px),
+      radial-gradient(ellipse at 30% 20%, var(--kraft-l), var(--kraft) 70%);
+    color:var(--kraft-d);overflow:hidden}
+  .box::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:rgba(232,220,190,.55);
+    border-bottom:1px dashed rgba(104,69,46,.35)} /* packing tape */
+  .box .name{margin-top:48px;color:#2b1d12;line-height:.92;letter-spacing:.01em}
+  .label{position:relative;margin-top:28px;background:var(--off);color:var(--ink);padding:16px 18px;max-width:340px;
+    transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(0,0,0,.12),0 8px 18px rgba(60,35,15,.25)}
+  .label .row{font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
+  .label .row em{font-style:normal;opacity:.55;margin-right:6px}
+  .fragile{position:absolute;right:22px;bottom:16px;background:var(--red);color:var(--off);padding:8px 12px;
+    transform:rotate(6deg);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .box{padding-bottom:64px}
+  .scrawl{position:absolute;right:30px;top:54px;color:#3b2717;transform:rotate(-6deg);font-size:24px}
+
+  /* right: dark grid editorial */
+  .grid{position:relative;padding:36px 32px;background-color:#0f0f0f;
+    background-image:linear-gradient(#222 1px,transparent 1px),linear-gradient(90deg,#222 1px,transparent 1px);
+    background-size:28px 28px;color:var(--off)}
+  .grid .nav{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a958c;display:flex;gap:18px}
+  .grid h2{margin-top:26px;line-height:1.02}
+  .chip{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:999px;background:#9fd3dc;color:#10292d;font-size:13px}
+  .grid p{margin-top:14px;color:#d8d3c9;line-height:1.6;font-size:16px;max-width:440px}
+  .polaroid{position:absolute;right:30px;bottom:30px;width:150px;background:var(--cream);padding:8px 8px 30px;transform:rotate(5deg);
+    box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .polaroid .img{height:92px;background:repeating-linear-gradient(45deg,#cbbfa9 0 6px,#d8ccb6 6px 12px);display:grid;place-items:center;
+    color:#6c604c;font-size:10px;font-family:ui-monospace,monospace;text-align:center}
+  .polaroid .cap{position:absolute;left:0;right:0;bottom:5px;text-align:center;color:var(--ink);font-size:18px}
+  .polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:62px;height:20px;margin-left:-31px;background:rgba(232,197,71,.75);transform:rotate(-4deg)}
+  .note{margin-top:20px;color:var(--yellow);font-size:21px;transform:rotate(-2deg);display:inline-block}
+
+  .journal{grid-column:1/-1;background:var(--off);color:#2a241d;padding:28px 36px;border-top:1px solid #d9d2c4;
+    background-image:repeating-linear-gradient(transparent 0 31px,#e3dccd 31px 32px)}
+  .journal .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7f6e}
+  .journal h3{margin-top:6px;font-size:26px}
+  .journal p{margin-top:8px;line-height:32px;font-size:17px;max-width:720px}
+  .ph{opacity:.55}
+
+  /* ----- pairing A: Shipping Label ----- */
+  .A .name,.A h2,.A h3{font-family:"Archivo Black",sans-serif;text-transform:uppercase}
+  .A .name{font-size:64px}
+  .A h2{font-size:42px}
+  .A p,.A .chip{font-family:"IBM Plex Sans",sans-serif}
+  .A .label,.A .nav,.A .meta,.A .fragile,.A .polaroid .img{font-family:"IBM Plex Mono",monospace}
+  .A .scrawl,.A .note,.A .polaroid .cap{font-family:"Permanent Marker",cursive}
+
+  /* ----- pairing B: Editorial Studio ----- */
+  .B .name,.B h2,.B h3{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em}
+  .B .name{font-size:66px;text-transform:uppercase}
+  .B h2{font-size:44px}
+  .B p,.B .chip{font-family:"Inter",sans-serif}
+  .B .label,.B .nav,.B .meta,.B .fragile,.B .polaroid .img{font-family:"JetBrains Mono",monospace}
+  .B .scrawl,.B .note,.B .polaroid .cap{font-family:"Caveat",cursive;font-weight:700}
+  .B .scrawl{font-size:30px}.B .note{font-size:27px}.B .polaroid .cap{font-size:22px}
+
+  /* ----- pairing C: Scrapbook Journal ----- */
+  .C .name,.C h2{font-family:"Syne",sans-serif;font-weight:800;letter-spacing:-.01em}
+  .C .name{font-size:62px;text-transform:uppercase}
+  .C h2{font-size:42px}
+  .C h3{font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:30px}
+  .C p{font-family:"Newsreader",serif;font-size:18px}
+  .C .chip{font-family:"Space Mono",monospace;font-size:12px}
+  .C .label,.C .nav,.C .meta,.C .fragile,.C .polaroid .img{font-family:"Space Mono",monospace}
+  .C .scrawl,.C .note,.C .polaroid .cap{font-family:"Kalam",cursive;font-weight:700}
+
+  @media (max-width:520px){.A .name,.B .name,.C .name{font-size:44px}.polaroid{display:none}}
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Font pairings · pick one (or mix)</h1>
+    <p>Each option shows the same three moments: the front of the main cardboard box, a project on the dark grid, and a journal page. All fonts are free Google Fonts. Text in grey brackets is placeholder, not your content.</p>
+  </div>
+
+  <!-- A -->
+  <section class="option A">
+    <div class="tag"><b>A · Shipping Label</b><span>Archivo Black · IBM Plex Sans · IBM Plex Mono · Permanent Marker</span></div>
+    <div class="stage">
+      <div class="box">
+        <div class="scrawl">open me →</div>
+        <div class="name">Jayalaxmi<br>Nathi</div>
+        <div class="label">
+          <div class="row"><em>Destination:</em>The Digital World</div>
+          <div class="row"><em>Contents:</em>Ideas, projects, thoughts &amp; possibilities</div>
+          <div class="row">Handle with curiosity</div>
+        </div>
+        <div class="fragile">Fragile: creative mind inside</div>
+      </div>
+      <div class="grid">
+        <div class="nav"><span>Selected works</span><span>Journal</span><span>Resume ↗</span></div>
+        <h2>ScamShield AI</h2>
+        <span class="chip">Role: [your role]</span>
+        <p>An AI-powered platform for identifying suspicious opportunities, scams and potentially misleading career decisions.</p>
+        <span class="note">built this after… [your note]</span>
+        <div class="polaroid"><div class="img">[screenshot<br>placeholder]</div><div class="cap">ScamShield</div></div>
+      </div>
+      <div class="journal">
+        <div class="meta">Journal · [date] · [category]</div>
+        <h3>[Entry title]</h3>
+        <p class="ph">[Your writing goes here. This line shows how a longer paragraph of journal text reads on lined notebook paper at a comfortable size.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="option B">
+    <div class="tag"><b>B · Editorial Studio</b><span>Space Grotesk · Inter · JetBrains Mono · Caveat</span></div>
+    <div class="stage">
+      <div class="box">
+        <div class="scrawl">open me →</div>
+        <div class="name">Jayalaxmi<br>Nathi</div>
+        <div class="label">
+          <div class="row"><em>Destination:</em>The Digital World</div>
+          <div class="row"><em>Contents:</em>Ideas, projects, thoughts &amp; possibilities</div>
+          <div class="row">Handle with curiosity</div>
+        </div>
+        <div class="fragile">Fragile: creative mind inside</div>
+      </div>
+      <div class="grid">
+        <div class="nav"><span>Selected works</span><span>Journal</span><span>Resume ↗</span></div>
+        <h2>ScamShield AI</h2>
+        <span class="chip">Role: [your role]</span>
+        <p>An AI-powered platform for identifying suspicious opportunities, scams and potentially misleading career decisions.</p>
+        <span class="note">built this after… [your note]</span>
+        <div class="polaroid"><div class="img">[screenshot<br>placeholder]</div><div class="cap">ScamShield</div></div>
+      </div>
+      <div class="journal">
+        <div class="meta">Journal · [date] · [category]</div>
+        <h3>[Entry title]</h3>
+        <p class="ph">[Your writing goes here. This line shows how a longer paragraph of journal text reads on lined notebook paper at a comfortable size.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="option C">
+    <div class="tag"><b>C · Scrapbook Journal</b><span>Syne · Newsreader (serif body) · Space Mono · Kalam</span></div>
+    <div class="stage">
+      <div class="box">
+        <div class="scrawl">open me →</div>
+        <div class="name">Jayalaxmi<br>Nathi</div>
+        <div class="label">
+          <div class="row"><em>Destination:</em>The Digital World</div>
+          <div class="row"><em>Contents:</em>Ideas, projects, thoughts &amp; possibilities</div>
+          <div class="row">Handle with curiosity</div>
+        </div>
+        <div class="fragile">Fragile: creative mind inside</div>
+      </div>
+      <div class="grid">
+        <div class="nav"><span>Selected works</span><span>Journal</span><span>Resume ↗</span></div>
+        <h2>ScamShield AI</h2>
+        <span class="chip">Role: [your role]</span>
+        <p>An AI-powered platform for identifying suspicious opportunities, scams and potentially misleading career decisions.</p>
+        <span class="note">built this after… [your note]</span>
+        <div class="polaroid"><div class="img">[screenshot<br>placeholder]</div><div class="cap">ScamShield</div></div>
+      </div>
+      <div class="journal">
+        <div class="meta">Journal · [date] · [category]</div>
+        <h3>[Entry title]</h3>
+        <p class="ph">[Your writing goes here. This line shows how a longer paragraph of journal text reads on lined notebook paper at a comfortable size.]</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

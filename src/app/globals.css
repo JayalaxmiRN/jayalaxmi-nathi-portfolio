@@ -296,14 +296,12 @@ body {
 .mb-print {
   font-size: 9px;
   color: rgba(42, 25, 12, 0.7);
-  mix-blend-mode: multiply;
 }
 .mb-name {
   margin-top: 14px;
   font-size: 50px;
   line-height: 0.9;
   color: rgba(36, 20, 8, 0.86);
-  mix-blend-mode: multiply;
   /* worn ink */
   text-shadow: 0.5px 0.5px 0 rgba(36, 20, 8, 0.25);
 }
@@ -314,7 +312,6 @@ body {
   display: flex;
   gap: 8px;
   opacity: 0.72;
-  mix-blend-mode: multiply;
 }
 .mb-symbols svg {
   width: 26px;
@@ -417,7 +414,6 @@ body {
 .side-note {
   position: absolute;
   color: #2a190c;
-  mix-blend-mode: multiply;
   line-height: 1;
 }
 .sticky-note {
@@ -484,8 +480,8 @@ body {
   height: 70%;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 60%, rgba(255, 214, 150, 0.42), rgba(255, 190, 110, 0.12) 40%, transparent 68%);
-  mix-blend-mode: screen;
+  /* plain gradient, no blend mode: blend layers flicker as rectangles next to 3D content in Chrome */
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 214, 150, 0.22), rgba(255, 190, 110, 0.06) 40%, transparent 68%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.9s ease;
